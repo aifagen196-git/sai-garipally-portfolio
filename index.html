@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Sai Garipally — AI / Generative AI Engineer specializing in agentic AI systems, multi-agent orchestration (LangGraph, AutoGen), RAG and Agentic RAG pipelines, MCP tool orchestration, LLM fine-tuning, and MLOps across healthcare and financial services." />
+  <meta name="author" content="Sai Garipally" />
+  <meta name="theme-color" content="#2B32B2" />
+  <title>Sai Garipally — AI / Generative AI Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <style>
+    :root{
+      --grad-a:#2B32B2; --grad-b:#1488CC;
+      --accent:#1488CC; --accent-deep:#5347a8;
+      --head:#222838; --body:#5a6072; --line:#e6e9f2;
+      --card:#fff; --soft:#f4f6fc;
+      --glass:rgba(255,255,255,.13); --glass-line:rgba(255,255,255,.28);
+      --hi:#8fd0ff;
+      --display:'Rubik',system-ui,sans-serif; --text:'Nunito Sans',system-ui,sans-serif;
+      --t:.35s cubic-bezier(.4,0,.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;scroll-padding-top:20px;}
+    body{font-family:var(--text);color:var(--body);line-height:1.6;background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+    a{color:inherit;text-decoration:none;}
+    h1,h2,h3,h4{font-family:var(--display);color:var(--head);line-height:1.2;}
+    ::selection{background:var(--accent);color:#fff;}
+
+    /* ===== HERO ===== */
+    #hero{position:relative;min-height:100vh;width:100%;background:linear-gradient(120deg,var(--grad-a),var(--grad-b));display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+    #net{position:absolute;inset:0;z-index:0;}
+    .header{position:relative;z-index:2;color:#fff;font-family:var(--display);width:88%;max-width:1000px;}
+    .site-title{display:block;line-height:1;color:#fff;font-weight:700;letter-spacing:.01em;font-size:clamp(2.3rem,9vw,5.8rem);}
+    .site-description{display:block;line-height:1.25;color:#eaf2ff;margin-top:16px;font-weight:500;font-size:clamp(1rem,3.2vw,1.95rem);}
+    .header-icons{display:flex;justify-content:center;gap:14px;margin:30px 0 6px;}
+    .header-icons a{width:46px;height:46px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;transition:var(--t);background:rgba(255,255,255,.05);}
+    .header-icons a:hover{background:#fff;color:var(--accent);transform:translateY(-3px);}
+    .header-icons svg{width:21px;height:21px;}
+    .header-links{margin-top:18px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;}
+    .header-links .link{color:#fff;font-weight:600;font-size:1.02rem;position:relative;padding-bottom:3px;opacity:.92;transition:var(--t);}
+    .header-links .link::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:#fff;transition:var(--t);}
+    .header-links .link:hover{opacity:1;}
+    .header-links .link:hover::after{width:100%;}
+    .down{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;animation:bob 1.6s ease-in-out infinite;}
+    .down svg{width:30px;height:30px;}
+    @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,9px);}}
+
+    /* ===== SECTION SHELL ===== */
+    .section{width:90%;max-width:980px;margin:0 auto;padding:86px 0 0;}
+    .section-head{text-align:center;margin-bottom:42px;}
+    .section-head h1{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:700;}
+    .section-head .rule{width:64px;height:4px;background:linear-gradient(90deg,var(--grad-a),var(--grad-b));border-radius:4px;margin:14px auto 0;}
+    .section-head .sub{margin-top:14px;color:var(--body);font-size:1.04rem;max-width:640px;margin-left:auto;margin-right:auto;}
+
+    /* ===== PHOTO BANDS ===== */
+    .band{position:relative;padding:94px 0;margin-top:0;overflow:hidden;}
+    .band .photo-bg{position:absolute;inset:0;z-index:0;background-size:cover;background-repeat:no-repeat;background-position:center 20%;}
+    .band .inner{position:relative;z-index:1;width:90%;max-width:980px;margin:0 auto;}
+    .band .section-head h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5);}
+    .band .section-head .rule{background:#fff;}
+    .band .section-head .sub{color:#eaf2ff;text-shadow:0 2px 10px rgba(0,0,0,.5);}
+    .band .about-intro p,.band .about-intro .open{text-shadow:0 2px 12px rgba(0,0,0,.6);}
+    .band .job-role,.band .job-meta,.band .job-loc,.band .job li,.band .ed .deg,.band .ed .sch,.band .certs .ct,.band .cert .cn{text-shadow:0 1px 8px rgba(0,0,0,.5);}
+
+    /* ===== ABOUT BAND ===== */
+    .about-intro{text-align:center;max-width:760px;margin:0 auto;}
+    .avatar{width:150px;height:150px;border-radius:50%;margin:0 auto 22px;background-size:cover;background-position:center;border:4px solid rgba(255,255,255,.85);box-shadow:0 16px 40px rgba(0,0,0,.4);}
+    .about-intro p{font-size:1.1rem;color:#f1f5ff;}
+    .about-intro p strong{color:#fff;font-weight:800;}
+    .about-intro .open{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:9px 18px;border-radius:999px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--glass-line);font-weight:700;color:#fff;font-size:.92rem;}
+    .about-intro .open .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5);}50%{box-shadow:0 0 0 7px rgba(34,197,94,0);}}
+
+    /* ===== TECH CARDS (white section) ===== */
+    .user{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+    .tech{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 18px;text-align:center;transition:var(--t);box-shadow:0 6px 20px rgba(40,55,120,.05);}
+    .tech:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(40,55,120,.13);border-color:#d4dcf5;}
+    .tech h2{font-family:var(--display);font-size:1.04rem;font-weight:600;color:var(--head);margin-bottom:16px;}
+    .tech .icons{font-size:42px;line-height:1.1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;min-height:50px;align-items:center;}
+    .tech .icons i{transition:var(--t);}
+    .tech:hover .icons i{transform:scale(1.08);}
+    .tech p{font-size:.85rem;color:var(--body);margin-top:16px;line-height:1.55;}
+
+    /* ===== EXPERIENCE (glass over photo) ===== */
+    .xp{display:grid;gap:22px;}
+    .job{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-line);border-left:4px solid var(--hi);border-radius:14px;padding:26px 28px;transition:var(--t);box-shadow:0 10px 30px rgba(0,0,0,.18);}
+    .job:hover{transform:translateX(4px);background:rgba(255,255,255,.15);}
+    .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:3px;}
+    .job-role{font-family:var(--display);font-size:1.18rem;font-weight:600;color:#fff;}
+    .job-co{color:var(--hi);}
+    .job-meta{font-size:.86rem;color:#dfe9ff;font-weight:700;white-space:nowrap;}
+    .job-loc{font-size:.82rem;color:#b9c6e6;margin-bottom:15px;}
+    .job ul{list-style:none;display:grid;gap:10px;}
+    .job li{position:relative;padding-left:22px;font-size:.95rem;color:#eaf1ff;line-height:1.55;}
+    .job li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--hi);transform:rotate(45deg);}
+    .job li b{color:#fff;font-weight:800;}
+
+    /* ===== PROJECTS (white section) ===== */
+    .proj{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:28px 30px;margin:22px 0;transition:var(--t);box-shadow:0 6px 20px rgba(40,55,120,.05);}
+    .proj:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(40,55,120,.13);border-color:#d4dcf5;border-left-color:var(--accent);}
+    .proj h3{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--head);margin-bottom:12px;}
+    .proj p{font-size:.95rem;color:var(--body);line-height:1.6;margin-bottom:16px;}
+    .tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+    .ttag{font-size:.74rem;font-weight:700;color:var(--accent);padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line);}
+    .project-link{display:inline-block;padding:9px 18px;color:var(--accent);border:1.5px solid var(--accent);border-radius:10px;font-weight:700;font-size:.9rem;transition:var(--t);}
+    .project-link:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff;transform:translateY(-2px);}
+
+    /* ===== EDUCATION + CERTS (glass over photo) ===== */
+    .ed-wrap{display:grid;gap:22px;}
+    .ed{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-line);border-radius:14px;padding:24px 26px;display:flex;gap:18px;align-items:center;transition:var(--t);box-shadow:0 10px 30px rgba(0,0,0,.18);}
+    .ed:hover{transform:translateY(-4px);background:rgba(255,255,255,.15);}
+    .ed .ic{width:50px;height:50px;flex:0 0 auto;border-radius:13px;background:rgba(255,255,255,.16);border:1px solid var(--glass-line);color:#fff;display:flex;align-items:center;justify-content:center;}
+    .ed .ic svg{width:25px;height:25px;}
+    .ed .deg{font-family:var(--display);font-weight:600;color:#fff;font-size:1.06rem;}
+    .ed .sch{font-size:.92rem;color:#dbe6ff;margin-top:4px;}
+    .ed .when{font-size:.82rem;color:var(--hi);font-weight:700;margin-top:6px;}
+    .certs{margin-top:10px;}
+    .certs .ct{font-family:var(--display);color:#fff;font-weight:600;text-align:center;margin-bottom:18px;font-size:1.1rem;}
+    .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+    .cert{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:12px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-line);color:#eaf1ff;transition:var(--t);box-shadow:0 8px 24px rgba(0,0,0,.16);}
+    .cert:hover{transform:translateY(-3px);background:rgba(255,255,255,.15);}
+    .cert .cic{width:38px;height:38px;flex:0 0 auto;border-radius:10px;background:rgba(255,255,255,.16);border:1px solid var(--glass-line);color:var(--hi);display:flex;align-items:center;justify-content:center;}
+    .cert .cic svg{width:19px;height:19px;}
+    .cert .cn{font-size:.9rem;font-weight:700;color:#fff;line-height:1.35;}
+    .cert .cv{font-size:.74rem;color:var(--hi);margin-top:2px;}
+
+    /* ===== FOOTER ===== */
+    .footer{margin-top:90px;background:linear-gradient(120deg,var(--grad-a),var(--grad-b));color:#fff;text-align:center;padding:36px 20px;}
+    .footer .fic{display:flex;gap:14px;justify-content:center;margin-bottom:14px;}
+    .footer .fic a{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;color:#fff;transition:var(--t);}
+    .footer .fic a:hover{background:#fff;color:var(--accent);}
+    .footer .fic svg{width:18px;height:18px;}
+    .footer p{font-size:.86rem;color:#eaf2ff;}
+    .footer .contact{font-size:.82rem;color:#cfe0ff;margin-top:6px;}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+    .reveal.in{opacity:1;transform:none;}
+
+    @media (max-width:880px){
+      .user{grid-template-columns:repeat(2,1fr);}
+      .cert-grid{grid-template-columns:1fr;}
+    }
+    @media (max-width:680px){
+      .user{grid-template-columns:1fr 1fr;}
+      .job-head{gap:5px;}
+      .band{padding:74px 0;}
+    }
+    @media (max-width:430px){ .user{grid-template-columns:1fr;} }
+    @media (prefers-reduced-motion:reduce){
+      *{scroll-behavior:auto !important;}
+      .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
+      .down,.about-intro .open .dot{animation:none;}
+    }
+    a:focus-visible,.project-link:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px;}
+    .section:not(.band) a:focus-visible{outline-color:var(--accent);}
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="header">
+      <h1>
+        <span class="site-title">SAI GARIPALLY</span>
+        <span class="site-description">AI / Generative AI Engineer • Agentic AI &amp; LLM Systems</span>
+      </h1>
+      <div class="header-icons">
+        <a href="https://www.linkedin.com/in/garipally-sai-manikanth/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://github.com/GaripallySaimanikanth" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.44 9.8 8.21 11.39.6.1.82-.26.82-.58 0-.28-.01-1.03-.01-2.02-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.21.69.82.57A12 12 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="mailto:saigaripally.ai@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.93 5.49a3 3 0 01-3.14 0L1.5 8.67z"/><path d="M22.5 6.91V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.16l9.71 5.98a1.5 1.5 0 001.58 0L22.5 6.91z"/></svg>
+        </a>
+        <a href="tel:+14753011860" aria-label="Phone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a14 14 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z"/></svg>
+        </a>
+      </div>
+      <nav class="header-links">
+        <a class="link" href="#about">About</a>
+        <a class="link" href="#skills">Skills</a>
+        <a class="link" href="#experience">Experience</a>
+        <a class="link" href="#projects">Projects</a>
+        <a class="link" href="#education">Education</a>
+      </nav>
+    </div>
+    <a class="down" href="#about" aria-label="Scroll to content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+  <!-- ===== ABOUT (photo band) ===== -->
+  <section class="band" id="about">
+    <div class="photo-bg" style="background-image:linear-gradient(120deg,rgba(12,16,45,.72),rgba(16,34,80,.5) 55%,rgba(20,90,160,.32));background-image:linear-gradient(120deg,rgba(12,16,45,.72),rgba(16,34,80,.5) 55%,rgba(20,90,160,.32)),url('assets/img/summary.jpg');background-position:center 16%;"></div>
+    <div class="inner">
+      <div class="section-head reveal"><h1>My Story</h1><div class="rule"></div></div>
+      <div class="about-intro reveal">
+        <div class="avatar" style="background-image:url('assets/img/avatar.jpg')" role="img" aria-label="Sai Garipally"></div>
+        <p>I'm a <strong>Generative AI / ML Engineer</strong> with 4+ years building production-grade LLM applications, <strong>agentic AI systems</strong>, and RAG platforms. I design multi-agent architectures with <strong>LangGraph and AutoGen</strong>, Agentic RAG pipelines, and Model Context Protocol (MCP) tool orchestration on AWS Bedrock, SageMaker, and GCP Vertex AI. My work has reduced manual processing effort by <strong>40%+</strong> and improved retrieval accuracy by <strong>35%+</strong> through scalable, compliance-aware AI — backed by strong LLM evaluation (RAGAS, LangSmith) and end-to-end MLOps.</p>
+        <span class="open"><span class="dot"></span> Open to AI / GenAI roles · NYC, USA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS (white) ===== -->
+  <section class="section" id="skills">
+    <div class="section-head reveal"><h1>Skills &amp; Tools</h1><div class="rule"></div><p class="sub">The agentic-AI and MLOps stack I build with.</p></div>
+    <div class="user">
+      <div class="tech reveal">
+        <h2>Languages</h2>
+        <div class="icons">
+          <i class="devicon-python-plain colored" title="Python"></i>
+          <i class="devicon-postgresql-plain colored" title="SQL"></i>
+          <i class="devicon-typescript-plain colored" title="TypeScript"></i>
+          <i class="devicon-go-original-wordmark colored" title="Go"></i>
+        </div>
+        <p>Python, SQL, R, Java, TypeScript, Go, and Bash for AI services and data work.</p>
+      </div>
+      <div class="tech reveal">
+        <h2>GenAI &amp; ML</h2>
+        <div class="icons">
+          <i class="devicon-pytorch-original colored" title="PyTorch"></i>
+          <i class="devicon-tensorflow-original colored" title="TensorFlow"></i>
+          <i class="devicon-scikitlearn-plain colored" title="scikit-learn"></i>
+          <i class="devicon-keras-plain colored" title="Keras"></i>
+        </div>
+        <p>LangGraph, AutoGen, RAG, fine-tuning (LoRA/PEFT) on PyTorch, TensorFlow, Hugging Face.</p>
+      </div>
+      <div class="tech reveal">
+        <h2>Cloud &amp; MLOps</h2>
+        <div class="icons">
+          <i class="devicon-amazonwebservices-plain-wordmark colored" title="AWS"></i>
+          <i class="devicon-googlecloud-plain colored" title="GCP"></i>
+          <i class="devicon-docker-plain colored" title="Docker"></i>
+          <i class="devicon-kubernetes-plain colored" title="Kubernetes"></i>
+        </div>
+        <p>AWS Bedrock &amp; SageMaker, GCP Vertex AI, Docker, Kubernetes, CI/CD, MLflow.</p>
+      </div>
+      <div class="tech reveal">
+        <h2>Data &amp; Orchestration</h2>
+        <div class="icons">
+          <i class="devicon-apachespark-original colored" title="Spark"></i>
+          <i class="devicon-apacheairflow-plain colored" title="Airflow"></i>
+          <i class="devicon-terraform-plain colored" title="Terraform"></i>
+          <i class="devicon-grafana-plain colored" title="Grafana"></i>
+        </div>
+        <p>PySpark, Airflow, Terraform, ETL pipelines, and real-time streaming infrastructure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE (photo band) ===== -->
+  <section class="band" id="experience">
+    <div class="photo-bg" style="background-image:linear-gradient(rgba(12,16,45,.56),rgba(14,30,72,.62));background-image:linear-gradient(rgba(12,16,45,.56),rgba(14,30,72,.62)),url('assets/img/experience.jpg');background-position:center 14%;"></div>
+    <div class="inner">
+      <div class="section-head reveal"><h1>Experience</h1><div class="rule"></div><p class="sub">Agentic AI and ML systems across healthcare and financial services.</p></div>
+      <div class="xp">
+        <div class="job reveal">
+          <div class="job-head">
+            <div class="job-role">AI/ML Engineer <span class="job-co">/ Elevance Health</span></div>
+            <div class="job-meta">Mar 2025 — Present</div>
+          </div>
+          <div class="job-loc">CT, USA</div>
+          <ul>
+            <li>Designed multi-agent orchestration with LangGraph and LangChain on AWS Bedrock to coordinate clinical intake, retrieval, and summarization agents, cutting manual case-review effort <b>42%</b> across utilization-management teams.</li>
+            <li>Built an Agentic RAG pipeline combining Pinecone and AWS OpenSearch for hybrid semantic + keyword search over clinical and policy documents, improving retrieval accuracy <b>38%</b> and cutting response latency <b>30%</b>.</li>
+            <li>Automated prior-authorization with an agentic document pipeline (Amazon Textract + LangChain agents) that classified, extracted, and validated clinical attachments, reducing manual processing <b>55%</b> and turnaround from days to hours.</li>
+            <li>Implemented LLM evaluation and observability with RAGAS and LangSmith to score groundedness, relevance, and faithfulness, reducing production hallucination <b>47%</b> with automated pre-deployment regression gates.</li>
+            <li>Deployed Guardrails AI for PHI redaction and HIPAA-compliant output filtering across member- and provider-facing copilots, achieving <b>zero</b> reportable compliance incidents.</li>
+            <li>Fine-tuned domain-adapted LLMs (Llama 3, GPT-4o) with LoRA/PEFT on clinical corpora, lifting intent-classification accuracy from <b>82% to 94%</b>, and cut agent release-cycle time <b>50%</b> via SageMaker + ECS/EKS CI/CD.</li>
+          </ul>
+        </div>
+        <div class="job reveal">
+          <div class="job-head">
+            <div class="job-role">Machine Learning Engineer <span class="job-co">/ Wells Fargo</span></div>
+            <div class="job-meta">Jan 2022 — Nov 2023</div>
+          </div>
+          <div class="job-loc">Hyderabad, India</div>
+          <ul>
+            <li>Built a real-time fraud-detection platform processing <b>15M+</b> daily transactions with XGBoost and LightGBM on Vertex AI endpoints, reducing confirmed fraud losses <b>32%</b> while cutting false positives <b>28%</b>.</li>
+            <li>Engineered streaming feature pipelines with Dataflow and Pub/Sub feeding BigQuery feature stores, reducing transaction-scoring latency from <b>800ms to under 150ms</b>.</li>
+            <li>Developed a credit risk-scoring platform using gradient-boosted models with SHAP explainability, improving compliance transparency and reducing manual underwriting review <b>30%</b>.</li>
+            <li>Designed an internal banking knowledge assistant (multi-agent RAG over regulatory and policy documents), cutting compliance analysts' policy-lookup time <b>60%</b> and SME escalations <b>45%</b>.</li>
+            <li>Orchestrated production ML pipelines with MLflow, Airflow, and Cloud Functions for automated retraining and deployment, reducing model deployment time <b>50%</b>.</li>
+          </ul>
+        </div>
+        <div class="job reveal">
+          <div class="job-head">
+            <div class="job-role">Data Scientist <span class="job-co">/ TCS</span></div>
+            <div class="job-meta">Jan 2021 — Dec 2021</div>
+          </div>
+          <div class="job-loc">Hyderabad, India</div>
+          <ul>
+            <li>Performed EDA and feature engineering with Pandas and NumPy to identify key drivers of forecasting variance across business-planning datasets.</li>
+            <li>Built and validated time-series forecasting models with scikit-learn, improving forecasting accuracy <b>18%</b> on an <b>$800K</b> quarterly revenue cycle.</li>
+            <li>Automated ingestion, cleaning, and transformation pipelines, reducing manual preprocessing <b>25%</b>, and scaled ingestion to handle <b>10×</b> data growth.</li>
+            <li>Applied statistical validation including hypothesis testing to ensure forecasts met business accuracy thresholds before deployment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS (white) ===== -->
+  <section class="section" id="projects">
+    <div class="section-head reveal"><h1>Featured Projects</h1><div class="rule"></div><p class="sub">Agentic systems, GenAI automation, and high-performance CV.</p></div>
+
+    <div class="proj reveal">
+      <h3>Autonomous AI Workflow Orchestration</h3>
+      <p>Architected and deployed a Kubernetes-based multi-agent AI system (LangGraph, CrewAI, AutoGen, Pinecone RAG) that reduced manual intervention 40%, improved workflow completion rates 52%, and scaled to 10K+ daily inferences at 99.9% uptime across enterprise RPA use cases.</p>
+      <div class="tech-tags"><span class="ttag">LangGraph</span><span class="ttag">CrewAI</span><span class="ttag">AutoGen</span><span class="ttag">Pinecone RAG</span><span class="ttag">Kubernetes</span></div>
+      <a class="project-link" href="https://github.com/GaripallySaimanikanth/multi-agent-support-copilot" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+    <div class="proj reveal">
+      <h3>GenAI-Powered Finance RAG Agent &amp; Support Automation</h3>
+      <p>Built an end-to-end multi-agent LLM orchestration system, fine-tuning LLaMA-3 70B and GPT-4o to reach 93% intent accuracy, reduce ticket-resolution time 30%, and raise CSAT from 72% to 97% — all with zero-downtime CI/CD deployment.</p>
+      <div class="tech-tags"><span class="ttag">LLaMA-3 70B</span><span class="ttag">GPT-4o</span><span class="ttag">Multi-Agent RAG</span><span class="ttag">CI/CD</span><span class="ttag">Monitoring</span></div>
+      <a class="project-link" href="https://github.com/GaripallySaimanikanth/Finance-RAG-Agent-MVP-Retrieval-Augmented-Generation-with-Agents-and-Monitoring-" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+
+    <div class="proj reveal">
+      <h3>Real-Time Satellite Object Detection</h3>
+      <p>Developed a high-performance YOLOv8 + EfficientDet computer-vision pipeline for EO/SAR imagery achieving 0.94 mAP, reducing inference latency 55% and cutting GPU memory usage 65% through ONNX and TensorRT optimization.</p>
+      <div class="tech-tags"><span class="ttag">YOLOv8</span><span class="ttag">EfficientDet</span><span class="ttag">ONNX</span><span class="ttag">TensorRT</span><span class="ttag">EO/SAR</span></div>
+      <a class="project-link" href="https://github.com/GaripallySaimanikanth?tab=repositories" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION + CERTS (photo band) ===== -->
+  <section class="band" id="education">
+    <div class="photo-bg" style="background-image:linear-gradient(rgba(12,16,45,.56),rgba(14,30,72,.62));background-image:linear-gradient(rgba(12,16,45,.56),rgba(14,30,72,.62)),url('assets/img/education.jpg');background-position:47% 24%;"></div>
+    <div class="inner">
+      <div class="section-head reveal"><h1>Education &amp; Certifications</h1><div class="rule"></div></div>
+      <div class="ed-wrap">
+        <div class="ed reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg></div>
+          <div>
+            <div class="deg">M.S. Computer &amp; Information Sciences</div>
+            <div class="sch">Sacred Heart University, USA</div>
+            <div class="when">Mar 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="certs reveal">
+        <div class="ct">Certifications</div>
+        <div class="cert-grid">
+          <a class="cert" href="https://cp.certmetrics.com/amazon/en/public/verify/credential/d873d4fdf27344f883099ce3d9462a4c" target="_blank" rel="noopener">
+            <div class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.4-3 8.5-7 10-4-1.5-7-5.6-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div>
+            <div><div class="cn">AWS Certified Machine Learning – Specialty</div><div class="cv">Verify credential →</div></div>
+          </a>
+          <a class="cert" href="https://learn.microsoft.com/en-in/users/garipallysaimanikanth-5653/credentials/358bedee4eb9c87d" target="_blank" rel="noopener">
+            <div class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.4-3 8.5-7 10-4-1.5-7-5.6-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div>
+            <div><div class="cn">Microsoft Certified: Azure Data Scientist Associate</div><div class="cv">Verify credential →</div></div>
+          </a>
+          <a class="cert" href="https://www.coursera.org/account/accomplishments/verify/WJ2JMAJI0IAX" target="_blank" rel="noopener">
+            <div class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.4-3 8.5-7 10-4-1.5-7-5.6-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div>
+            <div><div class="cn">Introduction to TensorFlow for AI/ML</div><div class="cv">Verify credential →</div></div>
+          </a>
+          <a class="cert" href="https://s3-us-west-2.amazonaws.com/udacity-printer/production/certificates/7dc7691f-9796-4fd6-8edf-5ca5840a914b.pdf" target="_blank" rel="noopener">
+            <div class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.4-3 8.5-7 10-4-1.5-7-5.6-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div>
+            <div><div class="cn">Google Android Basics Nanodegree</div><div class="cv">Verify credential →</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="fic">
+      <a href="https://www.linkedin.com/in/garipally-sai-manikanth/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="https://github.com/GaripallySaimanikanth" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.44 9.8 8.21 11.39.6.1.82-.26.82-.58 0-.28-.01-1.03-.01-2.02-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.21.69.82.57A12 12 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
+      <a href="mailto:saigaripally.ai@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.93 5.49a3 3 0 01-3.14 0L1.5 8.67z"/><path d="M22.5 6.91V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.16l9.71 5.98a1.5 1.5 0 001.58 0L22.5 6.91z"/></svg></a>
+    </div>
+    <p>© <span id="yr"></span> Sai Garipally — AI / Generative AI Engineer</p>
+    <p class="contact">NYC, USA · +1 475-301-1860 · saigaripally.ai@gmail.com</p>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+    (function(){
+      var canvas=document.getElementById('net'); if(!canvas) return;
+      var ctx=canvas.getContext('2d'); var w,h,dpr,parts=[],raf=null,running=false;
+      var COLOR='255,255,255', LINK=140;
+      function size(){dpr=Math.min(window.devicePixelRatio||1,2);var r=canvas.parentElement.getBoundingClientRect();w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);}
+      function make(){var count=Math.min(Math.floor(w*h/11000),100);parts=[];for(var i=0;i<count;i++){parts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.34,vy:(Math.random()-.5)*.34,r:Math.random()*1.7+0.8});}}
+      function frame(move){ctx.clearRect(0,0,w,h);var i,j,a,b,dx,dy,d;if(move){for(i=0;i<parts.length;i++){a=parts[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;}}for(i=0;i<parts.length;i++){for(j=i+1;j<parts.length;j++){a=parts[i];b=parts[j];dx=a.x-b.x;dy=a.y-b.y;d=Math.sqrt(dx*dx+dy*dy);if(d<LINK){ctx.strokeStyle='rgba('+COLOR+','+(0.16*(1-d/LINK))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}}for(i=0;i<parts.length;i++){a=parts[i];ctx.fillStyle='rgba('+COLOR+',.75)';ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fill();}}
+      function loop(){frame(true);raf=requestAnimationFrame(loop);}
+      function start(){if(running)return;running=true;loop();}
+      function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=null;}
+      function build(){size();make();if(reduce){frame(false);}else{stop();start();}}
+      build();
+      var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){stop();build();},200);});
+      if(!reduce){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start();}else{stop();}});},{threshold:0}).observe(canvas.parentElement);document.addEventListener('visibilitychange',function(){if(document.hidden){stop();}else{start();}});}
+    })();
+  </script>
+</body>
+</html>
